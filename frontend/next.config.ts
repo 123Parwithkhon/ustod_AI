@@ -22,6 +22,11 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
+        // Обновления приложения должны приходить сразу
+        source: "/sw.js",
+        headers: [{ key: "Cache-Control", value: "no-cache" }],
+      },
+      {
         source: "/:path*",
         headers: [
           { key: "X-Content-Type-Options", value: "nosniff" },
