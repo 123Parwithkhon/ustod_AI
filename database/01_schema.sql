@@ -16,8 +16,9 @@ CREATE TABLE users (
   email              VARCHAR(254) NOT NULL,
   password_hash      VARCHAR(255) NOT NULL,
   full_name          VARCHAR(200) NOT NULL,
-  role               ENUM('teacher','student') NOT NULL,
+  role               ENUM('teacher','student','admin') NOT NULL,
   preferred_language ENUM('ru','tg') NOT NULL DEFAULT 'ru',
+  is_active          BOOLEAN NOT NULL DEFAULT TRUE,
   created_at         TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (id),
   UNIQUE KEY uq_users_email (email)

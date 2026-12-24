@@ -29,13 +29,13 @@ export const ru = {
     states: {
       ok: "Работает",
       unavailable: "Недоступно",
-      schema_missing: "Нет таблиц",
+      schema_missing: "Нет нужных таблиц",
       unknown: "Неизвестно",
     },
     hints: {
       api: "Запустите backend на порту 8000 и проверьте BACKEND_URL в frontend/.env.local.",
       database: "Запустите MySQL в OSPanel и проверьте логин и пароль в backend/.env.",
-      schema: "Выполните в SQLyog файл database/01_schema.sql.",
+      schema: "Выполните в SQLyog файл database/01_schema.sql. Если таблицы созданы раньше, выполните database/03_admin.sql.",
     },
   },
   install: {

@@ -7,11 +7,11 @@ import { cn } from "@/lib/utils";
 
 type HeroProps = {
   t: LandingDictionary["hero"];
-  /** Главная кнопка. На GitHub Pages регистрации нет, там своя ссылка. */
-  start?: { href: string; label: string };
+  /** Кнопка регистрации. На демо-странице регистрации нет. */
+  withStart?: boolean;
 };
 
-export function Hero({ t, start = { href: "/register", label: t.start } }: HeroProps) {
+export function Hero({ t, withStart = true }: HeroProps) {
   return (
     <section className="overflow-hidden bg-navy text-navy-foreground">
       <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-14 sm:px-6 lg:grid-cols-[1.1fr_1fr] lg:py-20">
@@ -21,14 +21,17 @@ export function Hero({ t, start = { href: "/register", label: t.start } }: HeroP
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-navy-muted">{t.text}</p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Link href={start.href} className={cn(buttonVariants(), "h-12 px-6 text-base")}>
-              {start.label}
-            </Link>
+            {withStart && (
+              <Link href="/register" className={cn(buttonVariants(), "h-12 px-6 text-base")}>
+                {t.start}
+              </Link>
+            )}
             <Link
               href="#materials"
               className={cn(
-                buttonVariants({ variant: "ghost" }),
-                "h-12 border-white/25 px-6 text-base hover:bg-white/10 hover:text-white",
+                buttonVariants({ variant: withStart ? "ghost" : "default" }),
+                "h-12 px-6 text-base",
+                withStart && "border-white/25 hover:bg-white/10 hover:text-white",
               )}
             >
               {t.primary}

@@ -73,7 +73,7 @@ async def get_current_user(request: Request, session: SessionDep) -> User:
     except jwt.InvalidTokenError as error:
         raise ApiError(401, "not_authenticated") from error
     user = await session.get(User, payload["sub"])
-    if user is None or payload.get("pwd") != _fingerprint(user):
+    if user is None or not user.is_active or payload.get("pwd") != _fingerprint(user):
         raise ApiError(401, "not_authenticated")
     return user
 
@@ -93,8 +93,15 @@ async def require_student(user: CurrentUser) -> User:
     return user
 
 
+async def require_admin(user: CurrentUser) -> User:
+    if user.role != "admin":
+        raise ApiError(403, "forbidden")
+    return user
+
+
 Teacher = Annotated[User, Depends(require_teacher)]
 Student = Annotated[User, Depends(require_student)]
+Admin = Annotated[User, Depends(require_admin)]
 
 
 class RateLimiter:

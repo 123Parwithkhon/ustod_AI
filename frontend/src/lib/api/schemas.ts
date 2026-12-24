@@ -10,8 +10,36 @@ export const userSchema = z.object({
   id: z.string(),
   email: z.string(),
   full_name: z.string(),
-  role: z.enum(["teacher", "student"]),
+  role: z.enum(["teacher", "student", "admin"]),
   preferred_language: language,
+});
+
+export const adminUserSchema = userSchema.extend({ is_active: z.boolean(), created_at: z.string() });
+
+export const adminUserPageSchema = z.object({
+  items: z.array(adminUserSchema),
+  total: z.number(),
+  page_count: z.number(),
+});
+
+export const adminUserDetailSchema = adminUserSchema.extend({
+  course_count: z.number(),
+  work_count: z.number(),
+  attempt_count: z.number(),
+  has_data: z.boolean(),
+});
+
+export const adminCourseSchema = z.object({
+  id: z.string(),
+  title: z.string(),
+  language,
+  created_at: z.string(),
+  teacher_id: z.string(),
+  teacher_name: z.string(),
+  student_count: z.number(),
+  material_count: z.number(),
+  test_count: z.number(),
+  assignment_count: z.number(),
 });
 
 export const courseSchema = z.object({

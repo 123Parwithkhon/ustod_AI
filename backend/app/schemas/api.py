@@ -1,6 +1,6 @@
 """Тела запросов и ответов API."""
 
-from typing import Annotated, Any, Self
+from typing import Annotated, Any, Literal, Self
 
 from pydantic import BaseModel, EmailStr, Field, StringConstraints, model_validator
 
@@ -30,7 +30,8 @@ class RegisterIn(BaseModel):
     email: Email
     password: Password
     full_name: Name
-    role: Role
+    # Администратора через открытую регистрацию создать нельзя
+    role: Literal["teacher", "student"]
     preferred_language: Language = "ru"
 
 
@@ -55,6 +56,57 @@ class UserOut(Out):
     full_name: str
     role: Role
     preferred_language: Language
+
+
+# --- Администрирование ---
+class AdminUserIn(BaseModel):
+    email: Email
+    password: Password
+    full_name: Name
+    role: Role
+    preferred_language: Language = "ru"
+
+
+class AdminUserPatch(BaseModel):
+    full_name: Name | None = None
+    role: Role | None = None
+    is_active: bool | None = None
+
+
+class AdminPasswordIn(BaseModel):
+    new_password: Password
+
+
+class AdminUserOut(UserOut):
+    is_active: bool
+    created_at: UtcDatetime
+
+
+class AdminUserPage(BaseModel):
+    items: list[AdminUserOut]
+    total: int
+    page_count: int
+
+
+class AdminUserDetailOut(AdminUserOut):
+    course_count: int
+    work_count: int
+    attempt_count: int
+    # Аккаунт с данными нельзя удалить или перевести на другую роль
+    has_data: bool
+
+
+class AdminCourseOut(BaseModel):
+    id: str
+    title: str
+    language: Language
+    created_at: UtcDatetime
+    teacher_id: str
+    teacher_name: str
+    student_count: int
+    material_count: int
+    test_count: int
+    assignment_count: int
 
 
 # --- Курсы ---

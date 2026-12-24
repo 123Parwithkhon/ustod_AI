@@ -13,6 +13,7 @@ from app.models import (
     Submission,
     Test,
     TestAttempt,
+    User,
     VerificationResult,
 )
 from app.schemas.api import AnalyticsOut, CourseStat, DashboardOut
@@ -38,6 +39,13 @@ async def dashboard(user: CurrentUser, session: SessionDep) -> DashboardOut:
                 Assignment.teacher_id == user.id,
                 VerificationResult.teacher_review_status == "pending",
             ),
+        }
+    elif user.role == "admin":
+        queries = {
+            "teachers": select(count()).where(User.role == "teacher"),
+            "all_students": select(count()).where(User.role == "student"),
+            "all_courses": select(count(Course.id)),
+            "all_works": select(count(Submission.id)),
         }
     else:
         submitted = select(Submission.assignment_id).where(Submission.student_id == user.id)

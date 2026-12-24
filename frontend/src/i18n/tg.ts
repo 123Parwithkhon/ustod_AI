@@ -36,7 +36,7 @@ export const tg: Dictionary = {
     hints: {
       api: "Backend-ро дар порти 8000 ба кор андозед ва BACKEND_URL-ро дар frontend/.env.local санҷед.",
       database: "MySQL-ро дар OSPanel ба кор андозед ва логину паролро дар backend/.env санҷед.",
-      schema: "Файли database/01_schema.sql-ро дар SQLyog иҷро кунед.",
+      schema: "Файли database/01_schema.sql-ро дар SQLyog иҷро кунед. Агар ҷадвалҳо пештар сохта шуда бошанд, database/03_admin.sql-ро иҷро кунед.",
     },
   },
   install: {

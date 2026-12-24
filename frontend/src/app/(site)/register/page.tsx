@@ -28,7 +28,10 @@ export default async function RegisterPage() {
               label: auth.role,
               type: "select",
               placeholder: labels.chooseRole,
-              options: Object.entries(enums.role).map(([value, label]) => ({ value, label })),
+              options: [
+                { value: "teacher", label: enums.role.teacher },
+                { value: "student", label: enums.role.student },
+              ],
             },
             { name: "full_name", label: auth.fullName, autoComplete: "name" },
             { name: "email", label: auth.email, type: "email", autoComplete: "email" },

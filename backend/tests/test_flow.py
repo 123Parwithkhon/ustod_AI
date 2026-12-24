@@ -22,7 +22,9 @@ from pydantic import BaseModel
 from app.ai import provider, tasks
 from app.core.config import get_settings
 from app.core.database import get_engine
+from app.create_admin import save_admin
 from app.main import app
+from app.schemas.api import AdminUserIn
 
 SCHEMA = Path(__file__).parents[2] / "database" / "01_schema.sql"
 DOCX_MIME = "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
@@ -182,6 +184,91 @@ class Api:
                 "role": role,
             },
         )
+
+
+async def check_admin(teacher: Api, other_teacher: Api, student: Api, guest: Api) -> None:
+    guest.http.cookies.clear()
+    body = {"email": "root@x.tj", "password": "password1", "full_name": "Админ", "role": "admin"}
+    await guest.call("POST", "/auth/register", 422, json=body)
+    assert "создан" in await save_admin(AdminUserIn(**body))
+    assert "изменён" in await save_admin(AdminUserIn(**body))
+    assert "занята" in await save_admin(AdminUserIn(**{**body, "email": "teacher@x.tj"}))
+    admin = Api()
+    me = await admin.call("POST", "/auth/login", 200, json=body)
+    assert me["role"] == "admin"
+
+    # Чужие роли не попадают в администрирование, админ не попадает в чужие кабинеты
+    some_id = (await teacher.call("GET", "/auth/me", 200))["id"]
+    for client, status in ((guest, 401), (student, 403), (teacher, 403)):
+        await client.call("GET", "/admin/users", status)
+        await client.call("GET", "/admin/courses", status)
+        await client.call("GET", f"/admin/users/{some_id}", status)
+        await client.call("POST", "/admin/users", status, json=body)
+        await client.call("PATCH", f"/admin/users/{some_id}", status, json={"role": "admin"})
+        new_password = {"new_password": "password9"}
+        await client.call("POST", f"/admin/users/{some_id}/password", status, json=new_password)
+        await client.call("DELETE", f"/admin/users/{some_id}", status)
+    await admin.call("POST", "/courses", 403, json={"title": "Х", "language": "ru"})
+    assert await admin.call("GET", "/courses", 200) == []
+    assert (await admin.call("GET", "/dashboard", 200))["counts"] == {
+        "teachers": 2,
+        "all_students": 2,
+        "all_courses": 1,
+        "all_works": 1,
+    }
+
+    # Поиск, страницы, список курсов
+    users = await admin.call("GET", "/admin/users", 200)
+    assert (users["total"], users["page_count"]) == (5, 1)
+    assert "password" not in str(users)
+    found = await admin.call("GET", "/admin/users", 200, params={"q": "S2@X", "role": "student"})
+    assert [item["email"] for item in found["items"]] == ["s2@x.tj"]
+    assert (await admin.call("GET", "/admin/users", 200, params={"q": "%"}))["total"] == 0
+    assert (await admin.call("GET", "/admin/users", 200, params={"page": 2}))["items"] == []
+    course = (await admin.call("GET", "/admin/courses", 200))[0]
+    assert (course["student_count"], course["assignment_count"]) == (1, 1)
+
+    # Свой аккаунт закрыть нельзя
+    own_url = f"/admin/users/{me['id']}"
+    await admin.call("PATCH", own_url, 409, json={"is_active": False})
+    await admin.call("DELETE", own_url, 409)
+    await admin.call("DELETE", "/admin/users/unknown", 404)
+
+    # Аккаунт с курсами не удаляется и не меняет роль
+    busy_url = f"/admin/users/{some_id}"
+    assert (await admin.call("GET", busy_url, 200))["has_data"] is True
+    await admin.call("DELETE", busy_url, 409)
+    await admin.call("PATCH", busy_url, 409, json={"role": "student"})
+
+    # Блокировка сразу закрывает открытую сессию
+    await admin.call("PATCH", busy_url, 204, json={"is_active": False})
+    await teacher.call("GET", "/auth/me", 401)
+    login = {"email": "teacher@x.tj", "password": "password1"}
+    assert (await teacher.call("POST", "/auth/login", 403, json=login))["detail"] == (
+        "account_blocked"
+    )
+    wrong = {**login, "password": "wrong-password"}
+    await teacher.call("POST", "/auth/login", 401, json=wrong)
+    await admin.call("PATCH", busy_url, 204, json={"is_active": True})
+    await teacher.call("POST", "/auth/login", 200, json=login)
+
+    # Новый пароль: старая сессия закрывается
+    other_id = (await other_teacher.call("GET", "/auth/me", 200))["id"]
+    other_url = f"/admin/users/{other_id}"
+    await admin.call("POST", f"{other_url}/password", 204, json={"new_password": "password9"})
+    await other_teacher.call("GET", "/auth/me", 401)
+    login = {"email": "teacher2@x.tj", "password": "password9"}
+    await other_teacher.call("POST", "/auth/login", 200, json=login)
+
+    # Пустой аккаунт: смена роли, создание, удаление
+    await admin.call("PATCH", other_url, 204, json={"role": "student", "full_name": "Новое имя"})
+    changed = await other_teacher.call("GET", "/auth/me", 200)
+    assert (changed["role"], changed["full_name"]) == ("student", "Новое имя")
+    await admin.call("DELETE", other_url, 204)
+    await other_teacher.call("GET", "/auth/me", 401)
+    new_user = {**body, "email": "new@x.tj", "role": "teacher"}
+    await admin.call("POST", "/admin/users", 201, json=new_user)
+    await admin.call("POST", "/admin/users", 409, json=new_user)
 
 
 def test_everything(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -449,6 +536,8 @@ async def run_everything(ai: FakeAI, monkeypatch: pytest.MonkeyPatch) -> None:
     await guest.call("GET", "/auth/me", 401)
     await student.call("POST", "/auth/logout", 204)
     await student.call("GET", "/auth/me", 401)
+
+    await check_admin(teacher, other_teacher, other_student, guest)
 
     # --- Ограничение попыток входа ---
     guess = {"email": "s2@x.tj", "password": "guess-guess"}

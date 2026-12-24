@@ -2,7 +2,7 @@
 
 import {
   BarChart3, BookOpen, ClipboardList, FileText, GraduationCap, Home, LogOut, Menu, ListChecks,
-  Puzzle, Settings, ShieldCheck, Trophy, X, type LucideIcon,
+  Puzzle, Settings, ShieldCheck, Trophy, Users, X, type LucideIcon,
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -15,7 +15,7 @@ import { cn } from "@/lib/utils";
 const icons = {
   home: Home, courses: GraduationCap, materials: BookOpen, tests: ListChecks, cases: Puzzle,
   assignments: ClipboardList, works: FileText, shield: ShieldCheck, analytics: BarChart3,
-  results: Trophy, settings: Settings,
+  results: Trophy, settings: Settings, users: Users,
 } satisfies Record<string, LucideIcon>;
 
 export type NavItem = { href: string; label: string; icon: keyof typeof icons };

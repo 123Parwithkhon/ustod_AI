@@ -13,29 +13,25 @@ import { tg } from "@/i18n/tg";
 import { cn } from "@/lib/utils";
 import { basePath } from "./base-path";
 
-const REPOSITORY = "https://github.com/123Parwithkhon/ustod_AI";
-
 const pages = {
   ru: {
     t: ru,
     home: "/",
     name: "Русский",
-    code: "Код на GitHub",
     notice: "Это демонстрационная страница: здесь показаны примеры. Регистрация и AI работают в полной версии проекта.",
-    start: { q: "Как начать?", a: "Здесь можно посмотреть примеры. Чтобы работать с настоящими лекциями, запустите полную версию: инструкция есть в репозитории на GitHub." },
+    start: { q: "Как начать?", a: "Здесь можно посмотреть примеры. Работать со своими лекциями можно в полной версии: зарегистрируйтесь там, выберите роль и входите по почте и паролю." },
   },
   tg: {
     t: tg,
     home: "/tg/",
     name: "Тоҷикӣ",
-    code: "Код дар GitHub",
     notice: "Ин саҳифаи намоишӣ аст: дар он намунаҳо нишон дода шудаанд. Сабти ном ва AI дар нусхаи пурраи лоиҳа кор мекунанд.",
-    start: { q: "Чӣ тавр оғоз кунам?", a: "Дар ин ҷо намунаҳоро дидан мумкин аст. Барои кор бо лексияҳои воқеӣ нусхаи пурраро ба кор андозед: дастур дар GitHub ҳаст." },
+    start: { q: "Чӣ тавр оғоз кунам?", a: "Дар ин ҷо намунаҳоро дидан мумкин аст. Бо лексияҳои худ дар нусхаи пурра кор кардан мумкин аст: он ҷо сабти ном шавед, нақшро интихоб кунед ва бо почта ва парол дароед." },
   },
 };
 
 export function Showcase({ locale }: { locale: Locale }) {
-  const { t, home, code, notice, start } = pages[locale];
+  const { t, home, notice, start } = pages[locale];
   const { hero, lanes, materials, shield, steps, faq } = t.landing;
   const language = (
     <div role="group" aria-label={t.nav.language} className="flex rounded-lg bg-muted p-0.5">
@@ -61,7 +57,7 @@ export function Showcase({ locale }: { locale: Locale }) {
       <SiteHeader t={t.nav} home={home} language={language} account={[]} />
       <main className="flex-1">
         <p className="bg-accent px-4 py-3 text-center text-accent-foreground">{notice}</p>
-        <Hero t={hero} start={{ href: REPOSITORY, label: code }} />
+        <Hero t={hero} withStart={false} />
         <Lanes t={lanes} />
         <MaterialsDemo t={materials} />
         <ShieldDemo t={shield} />

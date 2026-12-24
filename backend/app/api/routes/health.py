@@ -38,7 +38,16 @@ async def check_database(session: SessionDep) -> DatabaseStatus:
         rows = await session.scalars(
             text("SELECT table_name FROM information_schema.tables WHERE table_schema = DATABASE()")
         )
-        return "ok" if EXPECTED_TABLES <= set(rows) else "schema_missing"
+        if not set(rows) >= EXPECTED_TABLES:
+            return "schema_missing"
+        # Колонка появилась вместе с администратором, database/03_admin.sql
+        updated = await session.scalar(
+            text(
+                "SELECT COUNT(*) FROM information_schema.columns WHERE table_schema = DATABASE()"
+                " AND table_name = 'users' AND column_name = 'is_active'"
+            )
+        )
+        return "ok" if updated else "schema_missing"
     except (SQLAlchemyError, OSError) as error:
         # Подробности остаются в журнале сервера, клиент получает только статус
         logger.error("Database check failed: %s", error)

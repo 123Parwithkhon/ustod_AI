@@ -11,26 +11,33 @@ from app.main import app
 
 
 class FakeSession:
-    def __init__(self, tables: set[str] | None) -> None:
+    def __init__(self, tables: set[str] | None, updated: bool = True) -> None:
         self.tables = tables
+        self.updated = updated
 
     async def scalars(self, _: object) -> list[str]:
         if self.tables is None:
             raise OperationalError("SELECT", {}, Exception("secret-host refused"))
         return list(self.tables)
 
+    async def scalar(self, _: object) -> int:
+        return int(self.updated)
+
 
 @pytest.mark.parametrize(
-    ("tables", "expected"),
+    ("tables", "updated", "expected"),
     [
-        (set(EXPECTED_TABLES), "ok"),
-        (set(), "schema_missing"),
-        (set(EXPECTED_TABLES) - {"users"}, "schema_missing"),
-        (None, "unavailable"),
+        (set(EXPECTED_TABLES), True, "ok"),
+        (set(EXPECTED_TABLES), False, "schema_missing"),
+        (set(), True, "schema_missing"),
+        (set(EXPECTED_TABLES) - {"users"}, True, "schema_missing"),
+        (None, True, "unavailable"),
     ],
 )
-def test_health_reports_database_status(tables: set[str] | None, expected: str) -> None:
-    app.dependency_overrides[get_session] = lambda: FakeSession(tables)
+def test_health_reports_database_status(
+    tables: set[str] | None, updated: bool, expected: str
+) -> None:
+    app.dependency_overrides[get_session] = lambda: FakeSession(tables, updated)
     try:
         response = TestClient(app).get("/api/v1/health")
     finally:

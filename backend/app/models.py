@@ -8,7 +8,7 @@ from uuid import uuid4
 from sqlalchemy import JSON, Enum, ForeignKey, Numeric, String, Text
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
-Role = Literal["teacher", "student"]
+Role = Literal["teacher", "student", "admin"]
 Language = Literal["ru", "tg"]
 FileType = Literal["pdf", "docx"]
 Status = Literal["pending", "processing", "completed", "failed"]
@@ -67,6 +67,7 @@ class User(Created, Base):
     full_name: Mapped[str] = mapped_column(String(200))
     role: Mapped[Role]
     preferred_language: Mapped[Language]
+    is_active: Mapped[bool] = mapped_column(default=True)
 
 
 class Course(Created, Base):

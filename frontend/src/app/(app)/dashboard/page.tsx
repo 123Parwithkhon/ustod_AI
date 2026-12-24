@@ -13,12 +13,20 @@ const links: Record<string, string> = {
   assignments: "/assignments",
   tests: "/tests",
   to_answer: "/check",
+  teachers: "/admin/users?role=teacher",
+  all_students: "/admin/users?role=student",
+  all_courses: "/admin/courses",
+  all_works: "/admin/courses",
 };
 
 export default async function DashboardPage() {
   const [{ t }, user, { counts }] = await Promise.all([getI18n(), getUser(), api("/dashboard", dashboardSchema)]);
   const { dashboard } = t.app;
-  const steps = user.role === "teacher" ? dashboard.teacherSteps : dashboard.studentSteps;
+  const steps = {
+    teacher: dashboard.teacherSteps,
+    student: dashboard.studentSteps,
+    admin: dashboard.adminSteps,
+  }[user.role];
   return (
     <>
       <PageHeader title={`${dashboard.hello}, ${user.full_name}`} />

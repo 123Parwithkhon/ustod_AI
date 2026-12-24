@@ -41,6 +41,8 @@ async def login(data: LoginIn, response: Response, session: SessionDep) -> User:
     if not await verify_password(data.password, user.password_hash if user else None):
         raise ApiError(401, "bad_credentials")
     assert user is not None  # noqa: S101
+    if not user.is_active:
+        raise ApiError(403, "account_blocked")
     set_session_cookie(response, user)
     return user
 
