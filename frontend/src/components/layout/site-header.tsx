@@ -1,30 +1,30 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
 
 import { buttonVariants } from "@/components/ui/button";
-import type { AppDictionary } from "@/i18n/app/ru";
-import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/ru";
-import { LanguageSwitcher } from "./language-switcher";
 import { Logo } from "./logo";
 import { MobileMenu } from "./mobile-menu";
 
 export type NavLink = { href: string; label: string };
 
-type Props = { locale: Locale; t: Dictionary["nav"]; app: AppDictionary["nav"]; signedIn: boolean };
+type Props = {
+  t: Dictionary["nav"];
+  /** Переключатель языка */
+  language: ReactNode;
+  /** Кнопки справа, последняя выделена */
+  account: NavLink[];
+  /** Адрес страницы, на которой лежат разделы */
+  home?: string;
+};
 
-export function SiteHeader({ locale, t, app, signedIn }: Props) {
+export function SiteHeader({ t, language, account, home = "/" }: Props) {
   const links: NavLink[] = [
-    { href: "/#materials", label: t.materials },
-    { href: "/#shield", label: t.shield },
-    { href: "/#steps", label: t.steps },
-    { href: "/#faq", label: t.faq },
+    { href: `${home}#materials`, label: t.materials },
+    { href: `${home}#shield`, label: t.shield },
+    { href: `${home}#steps`, label: t.steps },
+    { href: `${home}#faq`, label: t.faq },
   ];
-  const account: NavLink[] = signedIn
-    ? [{ href: "/dashboard", label: app.cabinet }]
-    : [
-        { href: "/login", label: app.login },
-        { href: "/register", label: app.register },
-      ];
 
   return (
     <header className="sticky top-0 z-40 border-b bg-background">
@@ -42,7 +42,7 @@ export function SiteHeader({ locale, t, app, signedIn }: Props) {
           ))}
         </nav>
         <div className="ml-auto lg:ml-0">
-          <LanguageSwitcher current={locale} label={t.language} />
+          {language}
         </div>
         <div className="hidden gap-1 lg:flex">
           {account.map((link, index) => (

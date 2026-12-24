@@ -5,7 +5,13 @@ import { buttonVariants } from "@/components/ui/button";
 import type { LandingDictionary } from "@/i18n/landing/ru";
 import { cn } from "@/lib/utils";
 
-export function Hero({ t }: { t: LandingDictionary["hero"] }) {
+type HeroProps = {
+  t: LandingDictionary["hero"];
+  /** Главная кнопка. На GitHub Pages регистрации нет, там своя ссылка. */
+  start?: { href: string; label: string };
+};
+
+export function Hero({ t, start = { href: "/register", label: t.start } }: HeroProps) {
   return (
     <section className="overflow-hidden bg-navy text-navy-foreground">
       <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-14 sm:px-6 lg:grid-cols-[1.1fr_1fr] lg:py-20">
@@ -15,8 +21,8 @@ export function Hero({ t }: { t: LandingDictionary["hero"] }) {
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-navy-muted">{t.text}</p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Link href="/register" className={cn(buttonVariants(), "h-12 px-6 text-base")}>
-              {t.start}
+            <Link href={start.href} className={cn(buttonVariants(), "h-12 px-6 text-base")}>
+              {start.label}
             </Link>
             <Link
               href="#materials"
