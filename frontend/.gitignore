@@ -16,6 +16,8 @@
 # next.js
 .next/
 out/
+# Копия public/, её создаёт build:pages
+/pages-site/public/
 
 # production
 /build

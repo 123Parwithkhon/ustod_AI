@@ -1,12 +1,13 @@
 import path from "node:path";
 import type { NextConfig } from "next";
 
+import { basePath } from "./base-path";
+
 // Витрина для GitHub Pages: только лендинг, без сервера, входа и базы.
 // Компоненты и тексты общие с основным сайтом, из папки ../src.
 const nextConfig: NextConfig = {
   output: "export",
-  // Сайт открывается по адресу <имя>.github.io/<репозиторий>/
-  basePath: process.env.PAGES_BASE_PATH ?? "/ustod_AI",
+  basePath,
   trailingSlash: true,
   turbopack: {
     root: path.resolve(process.cwd()),

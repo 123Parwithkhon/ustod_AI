@@ -5,11 +5,13 @@ import { Hero, Lanes } from "@/components/landing/hero";
 import { MaterialsDemo } from "@/components/landing/materials-demo";
 import { RoleSteps } from "@/components/landing/role-steps";
 import { ShieldDemo } from "@/components/landing/shield-demo";
+import { InstallPrompt } from "@/components/layout/install-prompt";
 import { SiteHeader } from "@/components/layout/site-header";
 import type { Locale } from "@/i18n/config";
 import { ru } from "@/i18n/ru";
 import { tg } from "@/i18n/tg";
 import { cn } from "@/lib/utils";
+import { basePath } from "./base-path";
 
 const REPOSITORY = "https://github.com/123Parwithkhon/ustod_AI";
 
@@ -70,6 +72,7 @@ export function Showcase({ locale }: { locale: Locale }) {
       <footer className="border-t">
         <p className="mx-auto max-w-6xl px-4 py-8 text-sm text-muted-foreground sm:px-6">UstodAI. {t.footer}</p>
       </footer>
+      <InstallPrompt t={t.install} basePath={basePath} />
     </div>
   );
 }

@@ -7,16 +7,16 @@ import { Button } from "@/components/ui/button";
 import type { Dictionary } from "@/i18n/ru";
 import { getInstallMode, hideInstall, install, subscribeInstall } from "@/lib/install";
 
-export function InstallPrompt({ t }: { t: Dictionary["install"] }) {
+export function InstallPrompt({ t, basePath = "" }: { t: Dictionary["install"]; basePath?: string }) {
   const mode = useSyncExternalStore(subscribeInstall, getInstallMode, () => "none" as const);
   const [closed, setClosed] = useState(false);
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
-    navigator.serviceWorker?.register("/sw.js", { updateViaCache: "none" }).catch((error: unknown) => {
+    navigator.serviceWorker?.register(`${basePath}/sw.js`, { updateViaCache: "none" }).catch((error: unknown) => {
       console.error("Service worker registration failed:", error);
     });
-  }, []);
+  }, [basePath]);
 
   if (mode === "none" || closed) return null;
 

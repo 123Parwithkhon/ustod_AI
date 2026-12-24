@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "build:pages": "next build pages-site"
+    "build:pages": "node pages-site/copy-public.mjs && next build pages-site"
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",

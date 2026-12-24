@@ -1,7 +1,8 @@
 // Страницы кабинета не кэшируются: в них личные данные.
 // Сохраняется только страница «нет связи».
-const CACHE = "ustodai-offline-v1";
-const OFFLINE = "/offline.html";
+const CACHE = "ustodai-offline-v2";
+// Сайт может лежать не в корне домена, например в /ustod_AI/
+const OFFLINE = new URL("offline.html", self.registration.scope).href;
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
