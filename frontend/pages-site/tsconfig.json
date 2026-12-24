@@ -1,6 +1,18 @@
 {
   "extends": "../tsconfig.json",
-  "compilerOptions": { "paths": { "@/*": ["../src/*"] } },
+  "compilerOptions": {
+    "paths": {
+      "@/i18n/actions": ["./browser/i18n-actions.ts"],
+      "@/i18n/server": ["./browser/i18n-server.ts"],
+      "@/lib/api/client": ["./browser/api-client.ts"],
+      "@/lib/api/server": ["./browser/api-server.ts"],
+      "@/lib/open-page": ["./browser/location.ts"],
+      "@/lib/link": ["./browser/link.tsx"],
+      "@/lib/redirect": ["./browser/navigation.ts"],
+      "@/lib/router": ["./browser/navigation.ts"],
+      "@/*": ["../src/*"]
+    }
+  },
   "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],
   "exclude": ["node_modules"]
 }

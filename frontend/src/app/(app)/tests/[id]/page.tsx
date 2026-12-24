@@ -13,7 +13,7 @@ import { api, getUser } from "@/lib/api/server";
 import { formatDate, formatScore } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
-export default async function TestPage({ params }: PageProps<"/tests/[id]">) {
+export default async function TestPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const path = `/tests/${encodeURIComponent(id)}`;
   const [{ t }, user, { test, questions, attempts }] = await Promise.all([getI18n(), getUser(), api(path, testDetailSchema)]);

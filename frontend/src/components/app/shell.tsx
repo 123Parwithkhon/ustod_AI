@@ -4,12 +4,13 @@ import {
   BarChart3, BookOpen, ClipboardList, FileText, GraduationCap, Home, LogOut, Menu, ListChecks,
   Puzzle, Settings, ShieldCheck, Trophy, Users, X, type LucideIcon,
 } from "lucide-react";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+import Link from "@/lib/link";
+import { usePathname } from "@/lib/router";
 import { useState, type ReactNode } from "react";
 
 import { Button } from "@/components/ui/button";
 import { request } from "@/lib/api/client";
+import { openPage } from "@/lib/open-page";
 import { cn } from "@/lib/utils";
 
 const icons = {
@@ -35,9 +36,7 @@ export function Shell({ items, userName, roleName, texts, language, children }: 
 
   const logout = async () => {
     await request("POST", "/auth/logout");
-    // Полная перезагрузка стирает страницы прошлого пользователя из памяти
-    // eslint-disable-next-line @next/next/no-location-assign-relative-destination
-    window.location.assign("/login");
+    openPage("/login");
   };
 
   return (
@@ -45,7 +44,7 @@ export function Shell({ items, userName, roleName, texts, language, children }: 
       <a href="#content" className="sr-only z-50 bg-background p-3 focus:not-sr-only focus:absolute">
         {texts.skip}
       </a>
-      <aside className="sticky top-0 z-40 bg-navy text-navy-foreground lg:flex lg:h-screen lg:flex-col">
+      <aside className="sticky top-0 z-40 bg-navy text-navy-foreground lg:top-[var(--notice,0px)] lg:flex lg:h-[calc(100vh-var(--notice,0px))] lg:flex-col">
         <div className="flex h-16 shrink-0 items-center justify-between px-5">
           <Link href="/dashboard" className="text-xl font-bold tracking-tight">
             Ustod<span className="text-marker">AI</span>

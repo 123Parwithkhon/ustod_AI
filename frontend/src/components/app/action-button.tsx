@@ -1,10 +1,11 @@
 "use client";
 
-import { useRouter } from "next/navigation";
+import { useRouter } from "@/lib/router";
 import { useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import { request, type Method } from "@/lib/api/client";
+import { openPage } from "@/lib/open-page";
 import { useTexts } from "./text-provider";
 
 type Props = {
@@ -30,7 +31,7 @@ export function ActionButton({ label, method, path, body, confirm, redirectTo, v
     setError(null);
     const result = await request(method, path, body);
     if (result.ok && redirectTo) {
-      window.location.assign(redirectTo);
+      openPage(redirectTo);
       return;
     }
     setBusy(false);

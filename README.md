@@ -121,8 +121,13 @@ $env:TEST_DB_PORT="3306"; $env:TEST_DB_USER="root"; $env:TEST_DB_PASSWORD="..."
 - Установка доступна на `localhost` и на сайтах с HTTPS. По адресу вида `http://192.168.x.x` браузер её не предложит.
 - Приложению нужен работающий сервер: без связи оно показывает страницу «Нет связи».
 
-## Демо-страница на GitHub Pages
+## Пробный режим на GitHub Pages
 
-https://123parwithkhon.github.io/ustod_AI/ показывает только лендинг с примерами. Вход, база данных и AI там не работают: GitHub Pages не запускает Python и MySQL.
+На https://123parwithkhon.github.io/ustod_AI/ можно зарегистрироваться или войти в готовый пример и пройти весь путь преподавателя, студента и администратора. GitHub Pages не запускает Python и MySQL, поэтому там работает замена:
 
-Страница лежит в `frontend/pages-site` и обновляется сама после каждой отправки изменений в `main` (`.github/workflows/pages.yml`). В настройках репозитория должно быть выбрано Settings → Pages → Source: GitHub Actions. Локальная сборка: `npm run build:pages`.
+- Данные лежат в браузере (IndexedDB). На другом устройстве их не видно, очистка данных сайта удаляет всё.
+- Вместо AI простая программа выбирает предложения из лекции и сравнивает слова. Смысл она не понимает.
+- Это не защищённый режим: данные доступны любому, кто пользуется этим браузером. Настоящие пароли и личные данные вводить нельзя.
+- Готовые аккаунты: `teacher@example.com`, `student@example.com`, `admin@example.com`, пароль `demo12345`.
+
+Экраны берутся из `frontend/src`, а сервер заменяют `frontend/pages-site/trial` и `frontend/pages-site/browser`. Если меняете API backend, повторите изменение в `trial/backend.ts`. Страница обновляется сама после каждой отправки изменений в `main` (`.github/workflows/pages.yml`). В настройках репозитория должно быть выбрано Settings → Pages → Source: GitHub Actions. Локальная сборка: `npm run build:pages`.

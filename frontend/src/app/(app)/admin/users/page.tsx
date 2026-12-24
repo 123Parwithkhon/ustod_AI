@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/lib/link";
 import { z } from "zod";
 
 import { Badge, Disclosure, Empty, inputClass, PageHeader, RowLink } from "@/components/app/blocks";
@@ -17,7 +17,7 @@ const filterSchema = z.object({
   page: z.coerce.number().int().min(1).max(100_000).catch(1),
 });
 
-export default async function AdminUsersPage({ searchParams }: PageProps<"/admin/users">) {
+export default async function AdminUsersPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const [{ locale, t }, admin, params] = await Promise.all([getI18n(), requireRole("admin"), searchParams]);
   const { q, role, page } = filterSchema.parse(params);
   const query = (number: number) =>

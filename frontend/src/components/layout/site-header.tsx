@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/lib/link";
 import type { ReactNode } from "react";
 
 import { buttonVariants } from "@/components/ui/button";
@@ -27,7 +27,7 @@ export function SiteHeader({ t, language, account, home = "/" }: Props) {
   ];
 
   return (
-    <header className="sticky top-0 z-40 border-b bg-background">
+    <header className="sticky top-0 z-40 lg:top-[var(--notice,0px)] border-b bg-background">
       <div className="mx-auto flex h-16 max-w-6xl items-center gap-3 px-4 sm:px-6">
         <Logo />
         <nav aria-label={t.label} className="mx-auto hidden gap-1 lg:flex">

@@ -80,7 +80,7 @@ function Analysis({ analysis, t }: { analysis: NonNullable<SubmissionDetail["ana
   );
 }
 
-export default async function WorkPage({ params }: PageProps<"/works/[id]">) {
+export default async function WorkPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const path = `/submissions/${encodeURIComponent(id)}`;
   const [{ t: dictionary }, user, detail] = await Promise.all([getI18n(), getUser(), api(path, submissionDetailSchema)]);

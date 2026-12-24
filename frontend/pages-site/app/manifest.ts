@@ -10,8 +10,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     ...main,
     id: `${basePath}/`,
-    // Кабинета здесь нет, приложение открывает лендинг
-    start_url: `${basePath}/`,
+    start_url: `${basePath}/app/`,
     scope: `${basePath}/`,
     icons: main.icons?.map((icon) => ({ ...icon, src: `${basePath}${icon.src}` })),
   };

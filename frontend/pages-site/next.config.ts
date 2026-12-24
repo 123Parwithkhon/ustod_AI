@@ -3,8 +3,9 @@ import type { NextConfig } from "next";
 
 import { basePath } from "./base-path";
 
-// Витрина для GitHub Pages: только лендинг, без сервера, входа и базы.
-// Компоненты и тексты общие с основным сайтом, из папки ../src.
+// Сайт для GitHub Pages: лендинг и пробный режим, который целиком работает в браузере.
+// Страницы и тексты общие с основным сайтом, из папки ../src. Сервер, вход и навигация
+// заменены файлами из ./browser, замены перечислены в paths файла tsconfig.json.
 const nextConfig: NextConfig = {
   output: "export",
   basePath,

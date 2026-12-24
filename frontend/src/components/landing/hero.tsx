@@ -1,17 +1,11 @@
 import { ArrowDown } from "lucide-react";
-import Link from "next/link";
+import Link from "@/lib/link";
 
 import { buttonVariants } from "@/components/ui/button";
 import type { LandingDictionary } from "@/i18n/landing/ru";
 import { cn } from "@/lib/utils";
 
-type HeroProps = {
-  t: LandingDictionary["hero"];
-  /** Кнопка регистрации. На демо-странице регистрации нет. */
-  withStart?: boolean;
-};
-
-export function Hero({ t, withStart = true }: HeroProps) {
+export function Hero({ t }: { t: LandingDictionary["hero"] }) {
   return (
     <section className="overflow-hidden bg-navy text-navy-foreground">
       <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-14 sm:px-6 lg:grid-cols-[1.1fr_1fr] lg:py-20">
@@ -21,17 +15,14 @@ export function Hero({ t, withStart = true }: HeroProps) {
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-navy-muted">{t.text}</p>
           <div className="mt-8 flex flex-wrap gap-3">
-            {withStart && (
-              <Link href="/register" className={cn(buttonVariants(), "h-12 px-6 text-base")}>
-                {t.start}
-              </Link>
-            )}
+            <Link href="/register" className={cn(buttonVariants(), "h-12 px-6 text-base")}>
+              {t.start}
+            </Link>
             <Link
               href="#materials"
               className={cn(
-                buttonVariants({ variant: withStart ? "ghost" : "default" }),
-                "h-12 px-6 text-base",
-                withStart && "border-white/25 hover:bg-white/10 hover:text-white",
+                buttonVariants({ variant: "ghost" }),
+                "h-12 border-white/25 px-6 text-base hover:bg-white/10 hover:text-white",
               )}
             >
               {t.primary}

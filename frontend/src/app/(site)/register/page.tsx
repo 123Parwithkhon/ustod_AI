@@ -1,5 +1,5 @@
-import Link from "next/link";
-import { redirect } from "next/navigation";
+import Link from "@/lib/link";
+import { redirect } from "@/lib/redirect";
 
 import { Card } from "@/components/app/blocks";
 import { EntityForm } from "@/components/app/entity-form";

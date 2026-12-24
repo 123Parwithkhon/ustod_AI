@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/lib/link";
 
 import { buttonVariants } from "@/components/ui/button";
 import { getI18n } from "@/i18n/server";

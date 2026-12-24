@@ -1,7 +1,7 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useRouter } from "next/navigation";
+import { useRouter } from "@/lib/router";
 import { useId, useState } from "react";
 import { useForm } from "react-hook-form";
 import type { z } from "zod";
@@ -11,6 +11,7 @@ import { setLocale } from "@/i18n/actions";
 import { request, type Method } from "@/lib/api/client";
 import { userSchema } from "@/lib/api/schemas";
 import { formSchemas, type FormName } from "@/lib/forms";
+import { openPage } from "@/lib/open-page";
 import { inputClass } from "./blocks";
 import { useTexts } from "./text-provider";
 
@@ -87,8 +88,7 @@ export function EntityForm({ schema, fields, method = "POST", path, submitLabel,
       await setLocale(locale);
     }
     if (redirectTo) {
-      // Полная перезагрузка: в кэше не остаётся страниц прошлого пользователя
-      window.location.assign(redirectTo);
+      openPage(redirectTo);
       return;
     }
     if (method === "POST") reset();

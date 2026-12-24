@@ -9,7 +9,7 @@ import { courseSchema, courseStudentSchema, documentSchema, testSchema } from "@
 import { api, getUser } from "@/lib/api/server";
 import { formatDate, toOptions } from "@/lib/format";
 
-export default async function CoursePage({ params }: PageProps<"/courses/[id]">) {
+export default async function CoursePage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const path = `/courses/${encodeURIComponent(id)}`;
   const [{ t }, user, course, allDocuments, allTests] = await Promise.all([

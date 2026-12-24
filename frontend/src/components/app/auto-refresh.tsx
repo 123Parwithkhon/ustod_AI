@@ -1,6 +1,6 @@
 "use client";
 
-import { useRouter } from "next/navigation";
+import { useRouter } from "@/lib/router";
 import { useEffect } from "react";
 
 /** Пока на странице есть незавершённая задача, данные обновляются каждые 3 секунды. */

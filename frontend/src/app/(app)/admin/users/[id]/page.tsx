@@ -6,7 +6,7 @@ import { adminUserDetailSchema } from "@/lib/api/schemas";
 import { api, requireRole } from "@/lib/api/server";
 import { formatDate, toOptions } from "@/lib/format";
 
-export default async function AdminUserPage({ params }: PageProps<"/admin/users/[id]">) {
+export default async function AdminUserPage({ params }: { params: Promise<{ id: string }> }) {
   const [{ t }, admin, { id }] = await Promise.all([getI18n(), requireRole("admin"), params]);
   const path = `/admin/users/${encodeURIComponent(id)}`;
   const user = await api(path, adminUserDetailSchema);

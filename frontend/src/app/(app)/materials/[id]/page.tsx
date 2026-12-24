@@ -11,7 +11,7 @@ import { documentDetailSchema } from "@/lib/api/schemas";
 import { api, getUser } from "@/lib/api/server";
 import { formatDate } from "@/lib/format";
 
-export default async function MaterialPage({ params }: PageProps<"/materials/[id]">) {
+export default async function MaterialPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const path = `/documents/${encodeURIComponent(id)}`;
   const [{ t }, user, detail] = await Promise.all([getI18n(), getUser(), api(path, documentDetailSchema)]);

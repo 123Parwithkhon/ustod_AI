@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/lib/link";
 
 import { Faq } from "@/components/landing/faq";
 import { Hero, Lanes } from "@/components/landing/hero";
@@ -12,21 +12,22 @@ import { ru } from "@/i18n/ru";
 import { tg } from "@/i18n/tg";
 import { cn } from "@/lib/utils";
 import { basePath } from "./base-path";
+import { RememberLocale } from "./trial/remember-locale";
 
 const pages = {
   ru: {
     t: ru,
     home: "/",
     name: "Русский",
-    notice: "Это демонстрационная страница: здесь показаны примеры. Регистрация и AI работают в полной версии проекта.",
-    start: { q: "Как начать?", a: "Здесь можно посмотреть примеры. Работать со своими лекциями можно в полной версии: зарегистрируйтесь там, выберите роль и входите по почте и паролю." },
+    notice: "Платформу можно попробовать прямо здесь: зарегистрируйтесь или войдите в готовый пример. Данные хранятся только в вашем браузере, вместо AI работает простая программа.",
+    start: { q: "Как начать?", a: "Нажмите «Регистрация» и выберите роль. Или нажмите «Войти» и откройте готовый пример одной кнопкой. Это пробный режим: преподаватель и студент должны входить в одном и том же браузере, по очереди. В полной версии каждый работает со своего устройства." },
   },
   tg: {
     t: tg,
     home: "/tg/",
     name: "Тоҷикӣ",
-    notice: "Ин саҳифаи намоишӣ аст: дар он намунаҳо нишон дода шудаанд. Сабти ном ва AI дар нусхаи пурраи лоиҳа кор мекунанд.",
-    start: { q: "Чӣ тавр оғоз кунам?", a: "Дар ин ҷо намунаҳоро дидан мумкин аст. Бо лексияҳои худ дар нусхаи пурра кор кардан мумкин аст: он ҷо сабти ном шавед, нақшро интихоб кунед ва бо почта ва парол дароед." },
+    notice: "Платформаро ҳамин ҷо санҷидан мумкин аст: сабти ном шавед ё ба намунаи тайёр дароед. Маълумот танҳо дар браузери шумо нигоҳ дошта мешавад, ба ҷойи AI барномаи оддӣ кор мекунад.",
+    start: { q: "Чӣ тавр оғоз кунам?", a: "«Сабти ном»-ро пахш карда, нақшро интихоб кунед. Ё «Даромадан»-ро пахш карда, намунаи тайёрро бо як тугма кушоед. Ин реҷаи санҷишӣ аст: омӯзгор ва донишҷӯ бояд бо навбат дар ҳамон як браузер дароянд. Дар нусхаи пурра ҳар кас аз дастгоҳи худ кор мекунад." },
   },
 };
 
@@ -54,20 +55,21 @@ export function Showcase({ locale }: { locale: Locale }) {
 
   return (
     <div lang={locale} className="flex min-h-screen flex-col">
-      <SiteHeader t={t.nav} home={home} language={language} account={[]} />
+      <SiteHeader t={t.nav} home={home} language={language} account={[{ href: "/login", label: t.app.nav.login }, { href: "/register", label: t.app.nav.register }]} />
       <main className="flex-1">
         <p className="bg-accent px-4 py-3 text-center text-accent-foreground">{notice}</p>
-        <Hero t={hero} withStart={false} />
+        <Hero t={hero} />
         <Lanes t={lanes} />
         <MaterialsDemo t={materials} />
         <ShieldDemo t={shield} />
         <RoleSteps t={steps} />
-        {/* Последний ответ на основном сайте зовёт регистрироваться, здесь он другой */}
+        {/* Последний ответ объясняет пробный режим */}
         <Faq t={{ ...faq, items: [...faq.items.slice(0, -1), start] }} />
       </main>
       <footer className="border-t">
         <p className="mx-auto max-w-6xl px-4 py-8 text-sm text-muted-foreground sm:px-6">UstodAI. {t.footer}</p>
       </footer>
+      <RememberLocale locale={locale} />
       <InstallPrompt t={t.install} basePath={basePath} />
     </div>
   );
