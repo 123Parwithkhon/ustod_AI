@@ -12,7 +12,7 @@ type Props = {
   t: Dictionary["nav"];
   /** Переключатель языка */
   language: ReactNode;
-  /** Кнопки справа, последняя выделена */
+  /** Кнопки справа, последняя выделена. Может быть пустым */
   account: NavLink[];
   /** Адрес страницы, на которой лежат разделы */
   home?: string;
@@ -44,7 +44,7 @@ export function SiteHeader({ t, language, account, home = "/" }: Props) {
         <div className="ml-auto lg:ml-0">
           {language}
         </div>
-        <div className="hidden gap-1 lg:flex">
+        <div className="hidden gap-1 lg:not-empty:flex">
           {account.map((link, index) => (
             <Link
               key={link.href}

@@ -58,7 +58,7 @@ export function Showcase({ locale }: { locale: Locale }) {
 
   return (
     <div lang={locale} className="flex min-h-screen flex-col">
-      <SiteHeader t={t.nav} home={home} language={language} account={[{ href: REPOSITORY, label: "GitHub" }]} />
+      <SiteHeader t={t.nav} home={home} language={language} account={[]} />
       <main className="flex-1">
         <p className="bg-accent px-4 py-3 text-center text-accent-foreground">{notice}</p>
         <Hero t={hero} start={{ href: REPOSITORY, label: code }} />
